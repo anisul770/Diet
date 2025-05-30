@@ -1,5 +1,6 @@
 package diet;
 
+import java.util.ArrayList;
 import java.util.Collection;
 
 /**
@@ -7,7 +8,7 @@ import java.util.Collection;
  * It allows defining and retrieving raw materials and products.
  *
  */
-public class Food {
+public class Food{
 
 	/**
 	 * Define a new raw material.
@@ -18,7 +19,10 @@ public class Food {
 	 * @param carbs carbs per 100g
 	 * @param fat fats per 100g
 	 */
+	private ArrayList<NutritionalElement> materials = new ArrayList<>();
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
+		Material m1 = new Material(name, calories, proteins, carbs, fat);
+		materials.add(m1);
 	}
 
 	/**
@@ -26,7 +30,7 @@ public class Food {
 	 * @return collection of raw materials though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> rawMaterials() {
-		return null;
+		return materials;
 	}
 
 	/**

@@ -18,6 +18,7 @@ public interface NutritionalElement {
 	 * Typically the name is unique within a specific category (e.g. raw materials)
 	 * @return the string containing the name
 	 */
+
 	String getName();
 	
 	/**
