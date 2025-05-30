@@ -22,6 +22,7 @@ public class Food{
 	 */
 	private ArrayList<NutritionalElement> materials = new ArrayList<>();
 	private ArrayList<NutritionalElement> listProducts = new ArrayList<>();
+	private ArrayList<NutritionalElement> listRecipe = new ArrayList<>();
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
 		Material m1 = new Material(name, calories, proteins, carbs, fat);
 		materials.add(m1);
@@ -63,7 +64,7 @@ public class Food{
 	 */
 
 	public void defineProduct(String name, double calories, double proteins, double carbs, double fat) {
-		Material pd = new Material(name, calories, proteins, carbs, fat);
+		Product pd = new Product(name, calories, proteins, carbs, fat);
 		listProducts.add(pd);
 	}
 
@@ -99,7 +100,9 @@ public class Food{
 	 * @return the newly created Recipe object
 	 */
 	public Recipe createRecipe(String name) {
-		return null;
+		Recipe rp = new Recipe(name);
+		listRecipe.add(rp);
+		return rp;
 	}
 	
 	/**
@@ -107,7 +110,8 @@ public class Food{
 	 * @return collection of recipes though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> recipes() {
-		return null;
+		listRecipe.sort(Comparator.comparing(NutritionalElement::getName));
+		return listRecipe;
 	}
 
 	/**
@@ -116,6 +120,13 @@ public class Food{
 	 * @return  a recipe though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRecipe(String name) {
+		NutritionalElement nm;
+		for(int i=0;i<listRecipe.size();i++){
+			if(listRecipe.get(i).getName()==name){
+				nm = listRecipe.get(i);
+				return nm;
+			}
+		}
 		return null;
 	}
 
@@ -126,6 +137,7 @@ public class Food{
 	 * @return the newly created menu
 	 */
 	public Menu createMenu(String name) {
+		Menu mn = new Menu(name);
 		return null;
 	}
 }

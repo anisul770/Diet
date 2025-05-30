@@ -14,6 +14,7 @@ public class Takeaway {
 	 * @param food the reference {@link Food} object with materials and products info.
 	 */
 	public Takeaway(Food food){
+		
 	}
 
 	/**
@@ -23,7 +24,8 @@ public class Takeaway {
 	 * @return the new restaurant
 	 */
 	public Restaurant addRestaurant(String restaurantName) {
-		return null;
+		Restaurant rn = new Restaurant(restaurantName);
+		return rn;
 	}
 
 	/**

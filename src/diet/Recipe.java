@@ -1,5 +1,7 @@
 package diet;
 
+import java.util.ArrayList;
+
 /**
  * Represents a recipe of the diet.
  * 
@@ -19,13 +21,21 @@ public class Recipe implements NutritionalElement {
 	 * @param quantity the amount in grams of the raw material to be used
 	 * @return the same Recipe object, it allows method chaining.
 	 */
+	String name,material;
+	double quantity;
+	private ArrayList<NutritionalElement> recipes = new ArrayList<>();
+	public Recipe(String name){
+		this.name =name;
+	}
 	public Recipe addIngredient(String material, double quantity) {
-		return null;
+		this.material=material;
+		this.quantity=quantity;
+		return this;
 	}
 
 	@Override
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	

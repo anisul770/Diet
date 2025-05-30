@@ -1,5 +1,10 @@
 package diet;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import diet.Order.OrderStatus;
 
 /**
@@ -7,13 +12,17 @@ import diet.Order.OrderStatus;
  */
 public class Restaurant {
 	
+	String name;
+	public Restaurant(String name){
+		this.name = name;
+	}
 	/**
 	 * retrieves the name of the restaurant.
 	 *
 	 * @return name of the restaurant
 	 */
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**

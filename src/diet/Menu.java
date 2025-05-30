@@ -17,8 +17,15 @@ public class Menu implements NutritionalElement {
 	 * @param quantity the amount in grams of the recipe to be used
 	 * @return the same Menu to allow method chaining
 	 */
+	String name,recipe;
+	double quantity;
+	public Menu(String name){
+		this.name=name;
+	}
     public Menu addRecipe(String recipe, double quantity) {
-		return null;
+		this.recipe =recipe;
+		this.quantity = quantity;
+		return this;
 	}
 
 	/**
@@ -35,7 +42,7 @@ public class Menu implements NutritionalElement {
 
 	@Override
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**
