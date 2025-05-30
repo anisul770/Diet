@@ -10,21 +10,27 @@ public class Material implements NutritionalElement  {
 		this.carbs = carbs;
 		this.fat = fat;
     }
+    @Override
 	public String getName(){
 		return name;
 	}
+    @Override
 	public double getCalories(){
 		return calories;
 	}
+    @Override
 	public double getCarbs(){
 		return carbs;
 	}
+    @Override
 	public double getFat(){
 		return fat;
 	}
+    @Override
 	public double getProteins(){
 		return proteins;
 	}
+    @Override
 	public boolean per100g(){
 		return true;
 	}

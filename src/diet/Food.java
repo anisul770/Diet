@@ -2,6 +2,7 @@ package diet;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 
 /**
  * Facade class for the diet management.
@@ -20,6 +21,7 @@ public class Food{
 	 * @param fat fats per 100g
 	 */
 	private ArrayList<NutritionalElement> materials = new ArrayList<>();
+	private ArrayList<NutritionalElement> listProducts = new ArrayList<>();
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
 		Material m1 = new Material(name, calories, proteins, carbs, fat);
 		materials.add(m1);
@@ -30,6 +32,7 @@ public class Food{
 	 * @return collection of raw materials though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> rawMaterials() {
+		materials.sort(Comparator.comparing(NutritionalElement::getName));
 		return materials;
 	}
 
@@ -39,6 +42,13 @@ public class Food{
 	 * @return  a raw material though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRawMaterial(String name) {
+		NutritionalElement nm;
+		for(int i=0;i<materials.size();i++){
+			if(materials.get(i).getName()==name){
+				nm = materials.get(i);
+				return nm;
+			}
+		}
 		return null;
 	}
 
@@ -51,7 +61,10 @@ public class Food{
 	 * @param carbs carbs for a product unit
 	 * @param fat fats for a product unit
 	 */
+
 	public void defineProduct(String name, double calories, double proteins, double carbs, double fat) {
+		Material pd = new Material(name, calories, proteins, carbs, fat);
+		listProducts.add(pd);
 	}
 
 	/**
@@ -59,7 +72,8 @@ public class Food{
 	 * @return collection of products though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> products() {
-		return null;
+		listProducts.sort(Comparator.comparing(NutritionalElement::getName));
+		return listProducts;
 	}
 
 	/**
@@ -68,6 +82,13 @@ public class Food{
 	 * @return  a product though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getProduct(String name) {
+		NutritionalElement nm;
+		for(int i=0;i<listProducts.size();i++){
+			if(listProducts.get(i).getName()==name){
+				nm = listProducts.get(i);
+				return nm;
+			}
+		}
 		return null;
 	}
 
