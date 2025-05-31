@@ -1,5 +1,7 @@
 package diet;
 
+import java.util.ArrayList;
+
 /**
  * Represents a complete menu.
  * 
@@ -18,7 +20,8 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
 	String name,recipe;
-	double quantity;
+	double calories,fat,proteins,carbs;
+	double quantity = 0;
 	public Menu(String name){
 		this.name=name;
 	}

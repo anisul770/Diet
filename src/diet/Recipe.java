@@ -1,7 +1,9 @@
 package diet;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -24,16 +26,58 @@ public class Recipe implements NutritionalElement {
 	 * @return the same Recipe object, it allows method chaining.
 	 */
 	String name;
+	double calories,fat,proteins,carbs;
+	double quantity = 0;
+	private Food food;
 	private ArrayList<Ingredient> ingredients = new ArrayList<>();
 	
-	public Recipe(String name){
+	public Recipe(String name, Food food){
 		this.name =name;
+		this.food =food;
 	}
 	public Recipe addIngredient(String material, double quantity) {
 		Ingredient i = new Ingredient(material, quantity);
 		ingredients.add(i);
+		this.quantity += quantity;
+		calculate();
 		return this;
 	}
+	
+	public void calculate(){
+		double calories=0,fat=0,carbs=0,proteins=0;
+		List<NutritionalElement> prod = new ArrayList<>(food.products());
+		List<NutritionalElement> mat = new ArrayList<>(food.rawMaterials());
+		if(prod.size()!=0){
+			for(int i=0;i<ingredients.size();i++){
+				for(int j=0;j<prod.size();j++){
+					if(prod.get(j).getName()==ingredients.get(i).material){
+						calories += prod.get(j).getCalories()*ingredients.get(i).quantity/100;
+						fat += prod.get(j).getFat()*ingredients.get(i).quantity/100;
+						proteins += prod.get(j).getProteins()*ingredients.get(i).quantity/100;
+						carbs += prod.get(j).getCarbs()*ingredients.get(i).quantity/100;
+					}
+				}
+			}
+		}
+		if(mat.size()!=0){
+			for(int i=0;i<ingredients.size();i++){
+				for(int j=0;j<mat.size();j++){
+					if(mat.get(j).getName()==ingredients.get(i).material){
+						calories += mat.get(j).getCalories()*ingredients.get(i).quantity;
+						fat += mat.get(j).getFat()*ingredients.get(i).quantity;
+						proteins += mat.get(j).getProteins()*ingredients.get(i).quantity;
+						carbs += mat.get(j).getCarbs()*ingredients.get(i).quantity;
+					}
+				}
+			}
+		}
+		this.calories = calories;
+		this.carbs =carbs;
+		this.fat = fat;
+		this.proteins =proteins;
+	}
+
+
 
 	@Override
 	public String getName() {
@@ -43,23 +87,23 @@ public class Recipe implements NutritionalElement {
 	
 	@Override
 	public double getCalories() {
-		return -1;
+		return calories/quantity;
 	}
 	
 
 	@Override
 	public double getProteins() {
-		return -1;
+		return proteins/quantity;
 	}
 
 	@Override
 	public double getCarbs() {
-		return -1;
+		return carbs/quantity;
 	}
 
 	@Override
 	public double getFat() {
-		return -1;
+		return fat/quantity;
 	}
 
 	/**
