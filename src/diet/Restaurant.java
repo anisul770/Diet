@@ -34,7 +34,9 @@ public class Restaurant {
 	 *
 	 * @param hm sequence of opening and closing times
 	 */
-	public void setHours(String ... hm) {
+	String[] times = {};
+ 	public void setHours(String ... hm) {
+		this.times = hm;
 	}
 
 	/**
@@ -44,6 +46,11 @@ public class Restaurant {
 	 * @return {@code true} is the restaurant is open at that time
 	 */
 	public boolean isOpenAt(String time){
+		int cnt = 0;
+		for(int i=0;i<times.length/2;i++){
+			if(times[cnt].compareTo(time)<0 && times[cnt+1].compareTo(time)>0) return true;
+			cnt+=2;
+		}
 		return false;
 	}
 
@@ -52,7 +59,9 @@ public class Restaurant {
 	 *
 	 * @param menu	the menu
 	 */
+	private ArrayList<Menu> menuitems = new ArrayList<>();
 	public void addMenu(Menu menu) {
+		menuitems.add(menu);
 	}
 
 	/**
@@ -62,6 +71,9 @@ public class Restaurant {
 	 * @return menu with the given name
 	 */
 	public Menu getMenu(String name) {
+		for(Menu m : menuitems){
+			if(m.name == name) return m;
+		}
 		return null;
 	}
 

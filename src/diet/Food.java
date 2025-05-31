@@ -20,9 +20,10 @@ public class Food{
 	 * @param carbs carbs per 100g
 	 * @param fat fats per 100g
 	 */
-	private ArrayList<NutritionalElement> materials = new ArrayList<>();
-	private ArrayList<NutritionalElement> listProducts = new ArrayList<>();
-	private ArrayList<NutritionalElement> listRecipe = new ArrayList<>();
+	public  ArrayList<NutritionalElement> materials = new ArrayList<>();
+	public  ArrayList<NutritionalElement> listProducts = new ArrayList<>();
+	public  ArrayList<NutritionalElement> listRecipe = new ArrayList<>();
+
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
 		Material m1 = new Material(name, calories, proteins, carbs, fat);
 		materials.add(m1);
@@ -138,6 +139,6 @@ public class Food{
 	 */
 	public Menu createMenu(String name) {
 		Menu mn = new Menu(name);
-		return null;
+		return mn;
 	}
 }

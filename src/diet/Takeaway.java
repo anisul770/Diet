@@ -1,5 +1,6 @@
 package diet;
 
+import java.security.PrivateKey;
 import java.util.*;
 
 
@@ -23,8 +24,10 @@ public class Takeaway {
 	 * @param restaurantName name of the restaurant
 	 * @return the new restaurant
 	 */
+	private List<String> namelList = new ArrayList<>();
 	public Restaurant addRestaurant(String restaurantName) {
 		Restaurant rn = new Restaurant(restaurantName);
+		namelList.add(restaurantName);
 		return rn;
 	}
 
@@ -34,7 +37,7 @@ public class Takeaway {
 	 * @return collection of restaurant names
 	 */
 	public Collection<String> restaurants() {
-		return null;
+		return namelList;
 	}
 
 	/**
