@@ -49,9 +49,12 @@ public class Takeaway {
 	 *
 	 * @return the object representing the newly created customer
 	 */
-	
+	private List<Customer> List_customers = new ArrayList<>();
+
 	public Customer registerCustomer(String firstName, String lastName, String email, String phoneNumber) {
-		return null;
+		Customer c = new Customer(firstName, lastName, email, phoneNumber);
+		List_customers.add(c);
+		return c;
 	}
 
 	/**
@@ -60,7 +63,7 @@ public class Takeaway {
 	 * @return sorted collection of customers
 	 */
 	public Collection<Customer> customers(){
-		return null;
+		return List_customers;
 	}
 
 
