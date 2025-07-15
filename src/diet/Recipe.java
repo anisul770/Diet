@@ -120,5 +120,21 @@ public class Recipe implements NutritionalElement {
 	public boolean per100g() {
 		return true;
 	}
+
+	@Override
+	public String toString(){
+		if(name==null) return "";
+		String n = "";
+		for(char a : name.toCharArray()){
+			if(a==' ')	n += '\n';
+			else n += a;
+		}
+		// StringBuilder n = new StringBuilder();
+		// for(char a : name.toCharArray()){
+		// 	n.append(a==' ' ? '\n' : a);
+		// }
+		// n = n.toString();
+		return n;
+	}
 	
 }
