@@ -2,14 +2,17 @@ package diet;
 
 
 public class Customer {
-	
-	private String first,last,email,phone;
+	private String first,last,email,phone;	
 
 	public Customer(String firstName, String lastName, String email, String phoneNumber){
+		this.email = email;
 		this.first = firstName;
 		this.last = lastName;
-		this.email = email;
 		this.phone = phoneNumber;
+	}
+	
+	public String getName(){
+		return first+" "+last;
 	}
 
 	public String getLastName() {
@@ -36,5 +39,9 @@ public class Customer {
 		this.phone = phone;
 	}
 	
+	@Override
+	public String toString(){
+		return first+" "+last;
+	}
 	
 }

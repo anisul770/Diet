@@ -1,7 +1,9 @@
 package diet;
 
-import java.security.PrivateKey;
 import java.util.*;
+import java.util.stream.Collectors;
+
+import diet.Order.OrderStatus;
 
 
 /**
@@ -15,7 +17,6 @@ public class Takeaway {
 	 * @param food the reference {@link Food} object with materials and products info.
 	 */
 	public Takeaway(Food food){
-		
 	}
 
 	/**
@@ -24,11 +25,11 @@ public class Takeaway {
 	 * @param restaurantName name of the restaurant
 	 * @return the new restaurant
 	 */
-	private List<String> namelList = new ArrayList<>();
+	private List<Restaurant> restaurants = new ArrayList<>();
 	public Restaurant addRestaurant(String restaurantName) {
-		Restaurant rn = new Restaurant(restaurantName);
-		namelList.add(restaurantName);
-		return rn;
+		Restaurant r = new Restaurant(restaurantName,this);
+		restaurants.add(r);
+		return r;
 	}
 
 	/**
@@ -37,7 +38,12 @@ public class Takeaway {
 	 * @return collection of restaurant names
 	 */
 	public Collection<String> restaurants() {
-		return namelList;
+		restaurants.sort(Comparator.comparing(Restaurant::getName));
+		List<String> s = new ArrayList<>();
+		for(Restaurant r : restaurants){
+			s.add(r.getName());
+		}
+		return s;
 	}
 
 	/**
@@ -49,11 +55,10 @@ public class Takeaway {
 	 *
 	 * @return the object representing the newly created customer
 	 */
-	private List<Customer> List_customers = new ArrayList<>();
-
+	private List<Customer> customers = new ArrayList<>();
 	public Customer registerCustomer(String firstName, String lastName, String email, String phoneNumber) {
 		Customer c = new Customer(firstName, lastName, email, phoneNumber);
-		List_customers.add(c);
+		customers.add(c);
 		return c;
 	}
 
@@ -63,7 +68,8 @@ public class Takeaway {
 	 * @return sorted collection of customers
 	 */
 	public Collection<Customer> customers(){
-		return List_customers;
+		customers.sort(Comparator.comparing(Customer::getLastName).thenComparing(Customer::getFirstName));
+		return customers;
 	}
 
 
@@ -75,10 +81,24 @@ public class Takeaway {
 	 * @param time	time of desired delivery
 	 * @return order object
 	 */
+	
+	private List<Order> orders = new ArrayList<>();
 	public Order createOrder(Customer customer, String restaurantName, String time) {
-		return null;
+		Optional<Restaurant> r = restaurants.stream().filter(d->d.getName().equals(restaurantName)).findFirst();
+		if(time.length()==4){
+			time = '0'+time;
+		}
+		String new_time = r.get().getTime(time);
+		Order o = new Order(customer, r.get(), new_time);
+		o.setStatus(OrderStatus.ORDERED);
+		o.setPaymentMethod(Order.PaymentMethod.CASH);
+		orders.add(o);
+		return o;
 	}
-
+	public List<Order> getOrders(){
+		orders.sort(Comparator.comparing(o->((Order) o).getCustomer().getFirstName()).thenComparing(o->((Order) o).getCustomer().getLastName()).thenComparing(o->((Order)o).getTime()));
+		return orders;
+	}
 	/**
 	 * Find all restaurants that are open at a given time.
 	 *
@@ -86,6 +106,12 @@ public class Takeaway {
 	 * @return the sorted collection of restaurants
 	 */
 	public Collection<Restaurant> openRestaurants(String time){
-		return null;
+		List<Restaurant> r = restaurants.stream().filter(d -> d.isOpenAt(time)).sorted(Comparator.comparing(Restaurant::getName)).collect(Collectors.toList());
+		// List<Restaurant> r = new ArrayList<>();
+		// for(Restaurant p: restaurants){
+		// 	if(p.isOpenAt(time)) r.add(p);
+		// }
+		// r.sort(Comparator.comparing(Restaurant::getName));
+		return r;
 	}
 }

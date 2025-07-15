@@ -1,9 +1,8 @@
 package diet;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 import diet.Order.OrderStatus;
 
@@ -12,9 +11,13 @@ import diet.Order.OrderStatus;
  */
 public class Restaurant {
 	
-	String name;
-	public Restaurant(String name){
+
+	private String name;
+	private Takeaway T;
+
+	public Restaurant(String name,Takeaway T){
 		this.name = name;
+		this.T = T;
 	}
 	/**
 	 * retrieves the name of the restaurant.
@@ -34,11 +37,20 @@ public class Restaurant {
 	 *
 	 * @param hm sequence of opening and closing times
 	 */
-	String[] times = {};
- 	public void setHours(String ... hm) {
-		this.times = hm;
+	private String open_time[] = {};
+	public void setHours(String ... hm) {
+		this.open_time = hm;
 	}
 
+	public String getTime(String time){
+		if((open_time[0].compareTo(time)<=0 && open_time[1].compareTo(time)>=0)||(open_time[2].compareTo(time)<=0 && open_time[3].compareTo(time)>=0)){
+			return time;
+		}
+		else if(open_time[1].compareTo(time)<=0 && open_time[2].compareTo(time)>=0){
+			return open_time[2];
+		}
+		else return open_time[0];
+	}
 	/**
 	 * Checks whether the restaurant is open at the given time.
 	 *
@@ -46,10 +58,10 @@ public class Restaurant {
 	 * @return {@code true} is the restaurant is open at that time
 	 */
 	public boolean isOpenAt(String time){
-		int cnt = 0;
-		for(int i=0;i<times.length/2;i++){
-			if(times[cnt].compareTo(time)<0 && times[cnt+1].compareTo(time)>0) return true;
-			cnt+=2;
+		for(int i=0;i<open_time.length;i+=2){
+			if(open_time[i].compareTo(time)<=0 && open_time[i+1].compareTo(time)>=0){
+				return true;
+			}
 		}
 		return false;
 	}
@@ -59,9 +71,9 @@ public class Restaurant {
 	 *
 	 * @param menu	the menu
 	 */
-	private ArrayList<Menu> menuitems = new ArrayList<>();
+	private List<Menu> menus = new ArrayList<>();
 	public void addMenu(Menu menu) {
-		menuitems.add(menu);
+		menus.add(menu);
 	}
 
 	/**
@@ -71,9 +83,8 @@ public class Restaurant {
 	 * @return menu with the given name
 	 */
 	public Menu getMenu(String name) {
-		for(Menu m : menuitems){
-			if(m.name == name) return m;
-		}
+		Optional<Menu> m = menus.stream().filter(d->d.getName().equals(name)).findFirst();
+		if(m.isPresent()) return m.get();
 		return null;
 	}
 
@@ -83,7 +94,22 @@ public class Restaurant {
 	 * @param status the status to be matched
 	 * @return textual representation of orders
 	 */
+
 	public String ordersWithStatus(OrderStatus status) {
-		return null;
+		StringBuilder s = new StringBuilder();
+		
+		for(Order o : T.getOrders()){
+			if(o.getStatus().equals(status)){
+				s.append(o.getRestaurant().getName()).append(", ").append(o.getCustomer().getName()).append(" : (").append(o.getTime()+"):");
+				if(!o.getMenuMap().isEmpty()){
+					for(String a : o.getMenuMap().keySet()){
+						s.append("\n\t"+a+"->"+o.getMenuMap().get(a));
+					}
+				}
+				s.append('\n');
+			}
+
+		}
+		return s.toString();
 	}
 }

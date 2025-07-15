@@ -3,13 +3,15 @@ package diet;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * Facade class for the diet management.
  * It allows defining and retrieving raw materials and products.
  *
  */
-public class Food{
+public class Food {
 
 	/**
 	 * Define a new raw material.
@@ -20,13 +22,11 @@ public class Food{
 	 * @param carbs carbs per 100g
 	 * @param fat fats per 100g
 	 */
-	private ArrayList<NutritionalElement> materials = new ArrayList<>();
-	private ArrayList<NutritionalElement> listProducts = new ArrayList<>();
-	private ArrayList<NutritionalElement> listRecipe = new ArrayList<>();
-	
+	private List<NutritionalElement> materials = new ArrayList<>();
+
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
-		Material m1 = new Material(name, calories, proteins, carbs, fat);
-		materials.add(m1);
+		RawMaterials m = new RawMaterials(name, calories, proteins, carbs, fat);
+		materials.add(m);
 	}
 
 	/**
@@ -44,14 +44,8 @@ public class Food{
 	 * @return  a raw material though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRawMaterial(String name) {
-		NutritionalElement nm;
-		for(int i=0;i<materials.size();i++){
-			if(materials.get(i).getName()==name){
-				nm = materials.get(i);
-				return nm;
-			}
-		}
-		return null;
+		Optional<NutritionalElement> m = materials.stream().filter(d->d.getName().equals(name)).findFirst();
+		return m.get();
 	}
 
 	/**
@@ -64,9 +58,10 @@ public class Food{
 	 * @param fat fats for a product unit
 	 */
 
+	private List<NutritionalElement> list_products = new ArrayList<>();
 	public void defineProduct(String name, double calories, double proteins, double carbs, double fat) {
-		Product pd = new Product(name, calories, proteins, carbs, fat);
-		listProducts.add(pd);
+		Product p = new Product(name, calories, proteins, carbs, fat);
+		list_products.add(p);
 	}
 
 	/**
@@ -74,8 +69,8 @@ public class Food{
 	 * @return collection of products though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> products() {
-		listProducts.sort(Comparator.comparing(NutritionalElement::getName));
-		return listProducts;
+		list_products.sort(Comparator.comparing(NutritionalElement::getName));
+		return list_products;
 	}
 
 	/**
@@ -84,14 +79,8 @@ public class Food{
 	 * @return  a product though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getProduct(String name) {
-		NutritionalElement nm;
-		for(int i=0;i<listProducts.size();i++){
-			if(listProducts.get(i).getName()==name){
-				nm = listProducts.get(i);
-				return nm;
-			}
-		}
-		return null;
+		Optional<NutritionalElement> p = list_products.stream().filter(d->d.getName().equals(name)).findFirst();
+		return p.get();
 	}
 
 	/**
@@ -100,20 +89,22 @@ public class Food{
 	 * @param name name of the recipe
 	 * @return the newly created Recipe object
 	 */
+
+	private List<NutritionalElement> recipes = new ArrayList<>();
+
 	public Recipe createRecipe(String name) {
-		Recipe rp = new Recipe(name,this);
-		listRecipe.add(rp);
-		return rp;
+		Recipe r = new Recipe(name,this);
+		recipes.add(r);
+		return r;
 	}
-	
 	
 	/**
 	 * Retrieves the collection of all defined recipes
 	 * @return collection of recipes though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> recipes() {
-		listRecipe.sort(Comparator.comparing(NutritionalElement::getName));
-		return listRecipe;
+		recipes.sort(Comparator.comparing(NutritionalElement::getName));
+		return recipes;
 	}
 
 	/**
@@ -122,14 +113,8 @@ public class Food{
 	 * @return  a recipe though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRecipe(String name) {
-		NutritionalElement nm;
-		for(int i=0;i<listRecipe.size();i++){
-			if(listRecipe.get(i).getName()==name){
-				nm = listRecipe.get(i);
-				return nm;
-			}
-		}
-		return null;
+		Optional<NutritionalElement> r = recipes.stream().filter(d->d.getName().equals(name)).findFirst();
+		return r.get();
 	}
 
 	/**
@@ -138,9 +123,11 @@ public class Food{
 	 * @param name name of the menu
 	 * @return the newly created menu
 	 */
-	public Menu createMenu(String name) {
-		Menu mn = new Menu(name);
-		return mn;
-	}
+	private List<Menu> menuList = new ArrayList<>();
 
+	public Menu createMenu(String name) {
+		Menu m = new Menu(name, this);
+		menuList.add(m);
+		return m;
+	}
 }

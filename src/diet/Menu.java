@@ -1,6 +1,8 @@
 package diet;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * Represents a complete menu.
@@ -19,15 +21,24 @@ public class Menu implements NutritionalElement {
 	 * @param quantity the amount in grams of the recipe to be used
 	 * @return the same Menu to allow method chaining
 	 */
-	String name,recipe;
-	double calories,fat,proteins,carbs;
-	double quantity = 0;
-	public Menu(String name){
-		this.name=name;
+	private String name;
+	private double calories,proteins,carbs,fat;
+	private List<NutritionalElement> recipes = new ArrayList<>();
+	private List<NutritionalElement> prodList = new ArrayList<>();
+
+	private Food f;
+
+	public Menu(String name,Food f){
+		this.f = f;
+		this.name = name;
 	}
+
     public Menu addRecipe(String recipe, double quantity) {
-		this.recipe =recipe;
-		this.quantity = quantity;
+		Optional<NutritionalElement> r = f.recipes().stream().filter(d->d.getName().equals(recipe)).findFirst();
+		if(r.isPresent()) {
+			((Recipe) r.get()).setQuantity(quantity);
+			recipes.add(r.get());
+		}
 		return this;
 	}
 
@@ -40,7 +51,11 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
     public Menu addProduct(String product) {
-		return null;
+		Optional<NutritionalElement> p = f.products().stream().filter(d->d.getName().equals(product)).findFirst();
+		if(p.isPresent()){
+			prodList.add(p.get());
+		}
+		return this;
 	}
 
 	@Override
@@ -53,7 +68,14 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCalories() {
-		return -1.0;
+		calories = 0;
+		for(NutritionalElement r : recipes){
+			calories+=r.getCalories()*((Recipe)r).getQuantity()/100;
+		}
+		for(NutritionalElement p : prodList){
+			calories+=p.getCalories();
+		}
+		return calories;
 	}
 
 	/**
@@ -61,7 +83,14 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getProteins() {
-		return -1.0;
+		proteins = 0;
+		for(NutritionalElement r : recipes){
+			proteins+=r.getProteins()*((Recipe)r).getQuantity()/100;
+		}
+		for(NutritionalElement p : prodList){
+			proteins+=p.getProteins();
+		}
+		return proteins;
 	}
 
 	/**
@@ -69,7 +98,14 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCarbs() {
-		return -1.0;
+		carbs = 0;
+		for(NutritionalElement r : recipes){
+			carbs+=r.getCarbs()*((Recipe)r).getQuantity()/100;
+		}
+		for(NutritionalElement p : prodList){
+			carbs+=p.getCarbs();
+		}
+		return carbs;
 	}
 
 	/**
@@ -77,7 +113,14 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getFat() {
-		return -1.0;
+		fat = 0;
+		for(NutritionalElement r : recipes){
+			fat+=r.getFat()*((Recipe)r).getQuantity()/100;
+		}
+		for(NutritionalElement p : prodList){
+			fat+=p.getFat();
+		}
+		return fat;
 	}
 
 	/**
